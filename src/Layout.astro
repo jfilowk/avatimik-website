@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/dm-sans'
+import './site.css'
+interface Props {
+  ja: boolean
+  title: string
+  description: string
+  page?: string
+}
+const { ja, title, description, page = '' } = Astro.props
+const home = ja ? '/ja' : '/'
+const url = (path: string) => new URL(path, Astro.site)
+const enUrl = page === '/404' ? '/' : page || '/'
+const jaUrl = page === '/404' ? '/ja' : '/ja' + page
+const nav = [
+  ['services', ja ? 'サービス' : 'Services'],
+  ['portfolio', ja ? '制作実績' : 'Work'],
+  ['about', ja ? '会社紹介' : 'About'],
+]
+---
+<!doctype html>
+<html lang={ja ? 'ja' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#100e1e" />
+    <link rel="icon" href="/mark.svg" />
+    {page !== '/404' && <>
+      <link rel="canonical" href={url(ja ? jaUrl : enUrl)} />
+      <link rel="alternate" hreflang="en" href={url(enUrl)} />
+      <link rel="alternate" hreflang="ja" href={url(jaUrl)} />
+      <link rel="alternate" hreflang="x-default" href={url(enUrl)} />
+    </>}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={url(ja ? "/images/social-ja.jpg" : "/images/social-en.jpg")} />
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">{ja ? '本文へ移動' : 'Skip to content'}</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={home}><img src="/mark.svg" width="40" height="35" alt="" />Avatimik GK</a>
+        <nav aria-label={ja ? 'メニュー' : 'Main'}>
+          {nav.map(([id, label]) => <a href={home + '#' + id}>{label}</a>)}
+          <a class="mobile-contact" href={home + '#contact'}>{ja ? 'お問い合わせ' : 'Contact'} ↗</a>
+        </nav>
+        <div class="actions">
+          <div class="language">
+            <a href={enUrl} lang="en" hreflang="en" aria-label="English" aria-current={!ja ? 'page' : undefined}>EN</a>
+            <span>/</span>
+            <a href={jaUrl} lang="ja" hreflang="ja" aria-label="日本語" aria-current={ja ? 'page' : undefined}>日本語</a>
+          </div>
+          <a class="button small" href={home + '#contact'}>{ja ? 'お問い合わせ' : 'Get in touch'}<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap">
+      <span>© {new Date().getFullYear()} Avatimik GK</span>
+      <a href={ja ? '/ja/legal' : '/legal'}>{ja ? 'プライバシーポリシー' : 'Privacy policy'}</a>
+      <a href="#top" aria-label={ja ? 'ページ上部へ' : 'Back to top'}>↑</a>
+    </footer>
+  </body>
+</html>
