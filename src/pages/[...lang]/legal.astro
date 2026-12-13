@@ -1,0 +1,23 @@
+---
+import Layout from '../../Layout.astro'
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'ja' } }]
+}
+const ja = Astro.params.lang === 'ja'
+const title = ja ? 'プライバシーポリシー' : 'Privacy policy'
+---
+<Layout ja={ja} title={title + ' — Avatimik GK'} page="/legal" description={title}>
+  <article class="wrap block legal">
+    <h1>{title}</h1>
+    {ja ? <>
+      <p>Avatimik GKは、当サイトで広告用のCookieやアクセス解析ツールを使用していません。サイトの配信とセキュリティ保護のために、配信事業者のCloudflareがIPアドレスなどの通信情報を処理します。</p>
+      <h2>お問い合わせ</h2>
+      <p>メールでご提供いただいたお名前、メールアドレス、お問い合わせ内容は、ご相談への対応に使用します。本方針についてのご質問は、下記までお寄せください。</p>
+    </> : <>
+      <p>Avatimik GK uses no advertising cookies or analytics tools on this site. Our hosting provider, Cloudflare, processes request data such as IP addresses to deliver and protect the site.</p>
+      <h2>Contact</h2>
+      <p>When you email us, we use your name, address and message to respond to your inquiry. For questions about this policy, contact us at the address below.</p>
+    </>}
+    <a href="mailto:info@avatimik.com">info@avatimik.com</a>
+  </article>
+</Layout>

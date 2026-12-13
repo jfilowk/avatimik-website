@@ -1,0 +1,144 @@
+---
+import Layout from '../Layout.astro'
+import '@fontsource/instrument-serif/latin-400-italic.css'
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'ja' } }]
+}
+const ja = Astro.params.lang === 'ja'
+const description = ja
+  ? 'Avatimikは、AIエージェントの開発、業務の自動化、データ基盤の構築、ソフトウェア開発を手がける日本の技術会社です。'
+  : 'Avatimik is a software engineering company in Japan. We build AI agents, automate workflows and connect the data behind them.'
+const services = ja ? [
+  ['AIエージェント開発', '社内資料の検索や問い合わせの一次対応に、業務システムと連携するAIエージェントや大規模言語モデルを導入します。'],
+  ['業務の自動化', 'データの転記や定期レポートの作成を自動化し、確認や判断が必要な作業を担当者に引き継ぎます。'],
+  ['データ基盤の構築', '複数のシステムに分散したデータを集約し、分析や日々の意思決定に使える形に整えます。'],
+  ['ソフトウェア開発', '業務に合わせたWebサービスやモバイルアプリ、システム間をつなぐAPIを設計・開発します。'],
+] : [
+  ['AI agents', 'We connect language models to your tools so agents can search internal documents, draft replies and flag questions for review.'],
+  ['Workflow automation', 'We automate repetitive work across systems, from entering orders to preparing weekly reports. Your team handles the exceptions.'],
+  ['Data engineering', 'We build pipelines that bring sales, product and customer data together so teams can work from the same numbers.'],
+  ['Software engineering', 'We design and build custom web applications, mobile apps and APIs around how your business works.'],
+]
+const projects = [
+  {
+    name: 'TabiScope', image: 'tabiscope.svg',
+    type: ja ? 'ウェブ開発' : 'Web development',
+    copy: ja ? '旧サイト shinshan1115.com から続く、日本語の旅行メディア。旅先の写真や現地での体験を記事で伝えるためのサイトを一から構築しました。'
+      : 'We built TabiScope from the ground up. Formerly shinshan1115.com, this Japanese travel publication pairs first-hand accounts with photography from each destination.',
+  },
+  {
+    name: 'Ultimate Beauty', image: 'ultimate-beauty.jpg',
+    type: ja ? 'データ基盤の構築' : 'Data engineering',
+    copy: ja ? '販売システムや顧客の声、マーケティング施策のデータを収集・整形し、データウェアハウスに集約するETLパイプラインを構築しました。'
+      : 'We built ETL pipelines that collect and clean data from sales platforms, customer feedback and marketing campaigns, then load it into one warehouse for analysis.',
+  },
+  {
+    name: 'UploadCam', image: 'uploadcam.png',
+    type: ja ? 'モバイルアプリ開発' : 'Mobile development',
+    copy: ja ? 'iOSとAndroidで撮影した写真をクラウドに直接アップロードし、複数の画像をまとめて整理・共有できるアプリの開発を担当しました。'
+      : 'We worked on the iOS and Android apps that let people send photos straight to cloud storage, organize batches and share them with a team.',
+  },
+  {
+    name: 'Padel Watch', image: 'padel-watch.webp',
+    type: ja ? 'スポーツアプリ開発' : 'Wearable software',
+    copy: ja ? '試合中にスマートフォンを取り出さず、手元のウォッチでパデルの得点を記録できるアプリを開発しました。'
+      : 'We developed a scoring app that lets padel players keep track of the match from their wrist without reaching for a phone between points.',
+  },
+]
+---
+<Layout ja={ja} title={ja ? 'Avatimik GK｜AI・データ基盤・ソフトウェア開発' : 'Avatimik GK — Software Engineering, AI & Automation'} description={description}>
+  <link slot="head" rel="preload" as="image" href="/images/fuji.webp" />
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="spark" aria-hidden="true"></span>{ja ? 'ソフトウェア開発' : 'Software engineering'} <span class="slash">/</span> {ja ? '日本' : 'Japan'}</div>
+      <h1>{ja ? <>面倒な作業は、<br /><em>ソフトウェア</em>に。</> : <>Make software<br />do the <em>work.</em></>}</h1>
+      <p>{ja ? <>AIエージェントの開発、業務の自動化、データ基盤の構築を通じて、国内外の企業を支援します。</> : <>We build AI agents, automate workflows and connect data across systems for teams in Japan and around the world.</>}</p>
+      <a class="button" href="#portfolio">{ja ? '制作実績を見る' : 'Explore our work'}<span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section class="paper" id="services">
+    <div class="wrap block">
+      <h2>{ja ? 'サービス' : 'What we do'}<b>.</b></h2>
+      <div class="services">
+        {services.map(([title, body], i) => <article>
+          <svg class="symbol" viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            {i === 0 && <>
+              {[0,60,120].map(angle => <ellipse cx="28" cy="28" rx="10" ry="25" transform={'rotate('+angle+' 28 28)'} />)}
+              <circle cx="28" cy="28" r="5" fill="var(--sun)" stroke="none" />
+            </>}
+            {i === 1 && <>
+              <path d="M6 22 19 9h25M36 1l9 8-9 9M50 34 37 47H12m8 8-9-8 9-9"/>
+              <path fill="var(--lilac)" d="m14 28 14-9 14 9-14 9z"/>
+            </>}
+            {i === 2 && <>
+              <path d="m4 37 24 13 24-13M4 28l24 13 24-13"/>
+              <path d="M4 19 28 6l24 13-24 13z" fill="var(--sun)"/>
+            </>}
+            {i === 3 && <>
+              <path d="M18 14 4 28l14 14m20-28 14 14-14 14"/>
+              <path d="M34 5 22 51" stroke="var(--purple)" stroke-width="5"/>
+            </>}
+          </svg>
+          <h3>{title}</h3><p>{body}</p>
+        </article>)}
+      </div>
+    </div>
+  </section>
+  <section id="portfolio" class="paper">
+    <div class="wrap block">
+      <h2>{ja ? '制作実績' : 'Selected work'}<b>.</b></h2>
+      {projects.map(project => <details class="project">
+        <summary>
+          <img src={'/images/' + project.image} alt="" width="128" height="96" loading="lazy"/>
+          <h3>{project.name}</h3>
+          <span>{project.type}</span>
+          <i aria-hidden="true"></i>
+        </summary>
+        <p>{project.copy}</p>
+      </details>)}
+    </div>
+  </section>
+  <section id="about">
+    <div class="wrap block about">
+      <div>
+        <h2>{ja ? '会社紹介' : 'About Avatimik'}<b>.</b></h2>
+        <p id="timeline">{ja ? 'Avatimik GKは、日本を拠点に国内外の企業と仕事をするソフトウェア開発会社です。2019年にフリーランスとして活動を始め、2024年3月に法人を設立しました。'
+          : 'Avatimik GK is a software engineering company based in Japan. We started with freelance projects in 2019 and formed the company in March 2024. Today we work with teams in Japan and abroad.'}</p>
+      </div>
+      <div id="team">
+        <div><img src="/images/javier.webp" loading="lazy" width="96" height="96" alt="" />
+          <h3><a href="https://www.linkedin.com/in/javiergarciahormigo/">Javier García ↗</a></h3>
+          <p>{ja ? '代表社員・ソフトウェアエンジニア' : 'Representative member & software engineer'}</p>
+        </div>
+        <div><img src="/images/akane.webp" loading="lazy" width="96" height="96" alt="" />
+          <h3>Akane Arai</h3><p>{ja ? 'アドバイザー' : 'Advisor'}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="wrap block">
+    <h2>{ja ? 'お問い合わせ' : 'Get in touch'}<b>.</b></h2>
+    <p>{ja ? '開発したいサービスや、効率化したい業務についてお聞かせください。' : 'Tell us what you’d like to build or which part of your day you’d like to automate.'}</p>
+    <div class="email">
+      <a href="mailto:info@avatimik.com">info@avatimik.com ↗</a>
+      <button type="button" hidden data-done={ja ? 'コピーしました' : 'Copied'} data-error={ja ? '手動でコピーしてください' : 'Select the email to copy'} aria-live="polite">{ja ? 'コピー' : 'Copy email'}</button>
+    </div>
+  </section>
+</Layout>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.email button')
+  if (button && navigator.clipboard) {
+    button.hidden = false
+    const label = button.textContent
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText('info@avatimik.com')
+        button.textContent = button.dataset.done!
+      } catch {
+        button.textContent = button.dataset.error!
+      }
+      setTimeout(() => { button.textContent = label }, 2500)
+    }
+  }
+</script>

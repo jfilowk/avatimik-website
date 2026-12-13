@@ -1,15 +1,12 @@
-# Avatimik Website
+# Avatimik
 
-Build the Jekyll site with Ruby 3.4 and Bundler, then publish the generated
-`_site` directory to Cloudflare Workers Static Assets.
+English and Japanese static site built with Astro and TypeScript. Use Node 24 and npm.
 
-```sh
-bundle install
-JEKYLL_ENV=production bundle exec jekyll build
-npx wrangler@4 deploy
-```
+- `npm ci` installs the locked dependencies.
+- `npm run dev` starts the local site. Edit the bilingual content in `src/pages/`.
+- `npm test` checks types, builds `dist/` and verifies language and contact links.
+- `npm run preview` serves the production build locally.
+- `npm run deploy` builds and publishes to the Cloudflare Worker on `avatimik.com/*` using an authenticated Wrangler session.
 
-Keep the root `CNAME` file while GitHub Pages serves as the fallback.
-The Worker serves `avatimik.com/*` through Cloudflare's proxied apex records.
-Cloudflare redirects `www` to the root domain. Keep Proton Mail DKIM records
-set to DNS only.
+The apex DNS records must stay proxied for the Worker route. Cloudflare redirects
+`www` to the apex. Leave Proton Mail DKIM records set to DNS only.
