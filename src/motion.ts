@@ -1,16 +1,10 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const hero = document.querySelector<HTMLElement>('.hero')!
-const scene = hero.querySelector<SVGSVGElement>('.landscape svg')!
-const button = hero.querySelector<HTMLButtonElement>('.motion')!
-const pauseLabel = button.getAttribute('aria-label')!
-let paused = reduced.matches
+const scene = document.querySelector<SVGSVGElement>('.landscape svg')!
 let visible = true
 
 function sync() {
-  if (paused || !visible || document.hidden) scene.pauseAnimations()
+  if (reduced.matches || !visible || document.hidden) scene.pauseAnimations()
   else scene.unpauseAnimations()
-  button.classList.toggle('paused', paused)
-  button.setAttribute('aria-label', paused ? button.dataset.play! : pauseLabel)
 }
 
 new IntersectionObserver(([entry]) => {
@@ -18,9 +12,7 @@ new IntersectionObserver(([entry]) => {
   sync()
 }).observe(scene)
 document.addEventListener('visibilitychange', sync)
-reduced.onchange = () => { paused = reduced.matches; sync() }
-button.onclick = () => { paused = !paused; sync() }
-button.hidden = false
+reduced.onchange = sync
 sync()
 
 const entrances = new IntersectionObserver(entries => {

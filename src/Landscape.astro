@@ -13,18 +13,12 @@ const trail = (n: number) => `M1220 708
   <!-- Keep the trail and waterline in the illustration's original coordinates. -->
   <svg viewBox="0 0 1881 836" fill="none">
     <defs>
-      <path id="trail" d={trail(0)} />
       <linearGradient id="thread" x2="0" y2="1">
         <stop stop-color="#ffe2c2"/>
         <stop offset=".44" stop-color="#ffb89b"/>
         <stop offset=".75" stop-color="#ffdbab"/>
         <stop offset="1" stop-color="#d0acff"/>
       </linearGradient>
-      <radialGradient id="light">
-        <stop stop-color="#fffbdc" />
-        <stop offset=".34" stop-color="#ffbe6a" stop-opacity=".8"/>
-        <stop offset="1" stop-color="#ff8147" stop-opacity="0"/>
-      </radialGradient>
       <g id="boat" fill="#21162f">
         <path d="M-9-114 -5-10 M48-34 103 2" stroke="#21162f" stroke-width="3"/>
         <path d="M-38-95 25-104Q3-66 15-33L-54-23Q-61-62-38-95Z" fill="#54304e"/>
@@ -35,16 +29,7 @@ const trail = (n: number) => `M1220 708
     </defs>
     <g stroke="url(#thread)">
       {[-8, -4, 4, 8].map(n => <path d={trail(n)} stroke-opacity=".36" stroke-width=".85" />)}
-      <use href="#trail" stroke-opacity=".8" stroke-width="1.35" />
-    </g>
-    <g>
-      <circle r="15" fill="url(#light)" />
-      <circle r="2.6" fill="#fffcec" />
-      <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear"
-        keyTimes="0;.08;.88;1" keyPoints="0;0;1;1">
-        <mpath href="#trail"/>
-      </animateMotion>
-      <animate attributeName="opacity" dur="12s" values="0;1;1;0" keyTimes="0;.08;.92;1" repeatCount="indefinite"/>
+      <path d={trail(0)} stroke-opacity=".8" stroke-width="1.35" />
     </g>
     <g transform="translate(937 767) scale(.56)">
       <g>
