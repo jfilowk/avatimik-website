@@ -12,7 +12,7 @@
 # in the templates via {{ site.myvariable }}.
 
 #theme: jekyll-agency
-remote_theme: raviriley/agency-jekyll-theme
+remote_theme: raviriley/agency-jekyll-theme@c146b236dae2bc70e8e21fe77286012e32db36f0
 
 url    : "https://avatimik.com" # the base hostname & protocol for your site, e.g. http://example.com
 baseurl: "" # the subpath of your site, e.g. /blog
@@ -41,3 +41,9 @@ markdown: kramdown
 
 plugins:
   - jekyll-remote-theme
+
+# Keep deployment files out of the published site.
+exclude: [CNAME, README.md, LICENSE, wrangler.jsonc]
+
+sass:
+  sourcemap: never

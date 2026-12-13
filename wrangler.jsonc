@@ -1,0 +1,9 @@
+{
+  "name": "avatimik-website",
+  "compatibility_date": "2026-12-13",
+  "routes": [{ "pattern": "avatimik.com/*", "zone_name": "avatimik.com" }],
+  "assets": {
+    "directory": "./_site",
+    "not_found_handling": "404-page"
+  }
+}
