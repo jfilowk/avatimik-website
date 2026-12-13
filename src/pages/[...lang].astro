@@ -25,26 +25,34 @@ const projects = [
   {
     name: 'TabiScope', image: 'tabiscope.svg',
     type: ja ? 'ウェブ開発' : 'Web development',
-    copy: ja ? '旧サイト shinshan1115.com から続く、日本語の旅行メディア。旅先の写真や現地での体験を記事で伝えるためのサイトを一から構築しました。'
-      : 'We built TabiScope from the ground up. Formerly shinshan1115.com, this Japanese travel publication pairs first-hand accounts with photography from each destination.',
+    copy: ja ? 'スペインで出会ったお店や現地での暮らしを、写真と文章で紹介する日本語の旅行ブログを一から作りました。TabiScopeの動画では、バルセロナの市場をのぞいたり、サグラダ・ファミリアの周りを歩いたりする様子が見られます。'
+      : 'We built TabiScope’s Japanese travel blog from scratch. The blog paired travel photos with firsthand stories about local restaurants and everyday life in Spain. TabiScope’s videos take you inside Barcelona’s markets and along the streets around the Sagrada Família.',
+    url: 'https://www.youtube.com/@TabiScope01',
+    link: ja ? 'TabiScopeをYouTubeで見る' : 'Watch TabiScope on YouTube',
   },
   {
     name: 'Ultimate Beauty', image: 'ultimate-beauty.jpg',
     type: ja ? 'データ基盤の構築' : 'Data engineering',
-    copy: ja ? '販売システムや顧客の声、マーケティング施策のデータを収集・整形し、データウェアハウスに集約するETLパイプラインを構築しました。'
-      : 'We built ETL pipelines that collect and clean data from sales platforms, customer feedback and marketing campaigns, then load it into one warehouse for analysis.',
+    copy: ja ? 'Ultimate Beautyは、AmazonやWalmartで香水や化粧品を販売しています。私たちは各サイトの売上データを自動で整え、お客様の声や販促データと一緒に集約する仕組みを構築しました。例えば、ある香水の売れ行きがキャンペーンの前、期間中、終了後でどう変わったかを確認できます。'
+      : 'Ultimate Beauty sells fragrances and cosmetics on Amazon and Walmart. We built data pipelines that clean up sales records and bring them together with customer feedback and campaign data. The team can now compare a perfume’s sales before, during and after a promotion.',
+    url: 'https://www.ultimatebeauty.co/',
+    link: ja ? 'Ultimate Beautyの公式サイト' : 'Visit Ultimate Beauty',
   },
   {
     name: 'UploadCam', image: 'uploadcam.png',
     type: ja ? 'モバイルアプリ開発' : 'Mobile development',
-    copy: ja ? 'iOSとAndroidで撮影した写真をクラウドに直接アップロードし、複数の画像をまとめて整理・共有できるアプリの開発を担当しました。'
-      : 'We worked on the iOS and Android apps that let people send photos straight to cloud storage, organize batches and share them with a team.',
+    copy: ja ? '建物の点検中にひび割れを見つけたら、その場で写真を撮るだけ。あらかじめGoogle ドライブやDropboxで共有フォルダを選んでおけば、事務所の同僚もすぐに写真を確認できます。私たちはUploadCamのiOS版とAndroid版の開発に携わりました。'
+      : 'We helped build UploadCam for iOS and Android. Say you’re inspecting a house and spot a crack in the wall. Take a photo and it goes straight to the shared Google Drive or Dropbox folder you chose. Your team can see it while you’re still on site.',
+    url: 'https://uploadcamapp.com/',
+    link: ja ? 'UploadCamの使い方を見る' : 'See how UploadCam works',
   },
   {
     name: 'Padel Watch', image: 'padel-watch.webp',
     type: ja ? 'スポーツアプリ開発' : 'Wearable software',
-    copy: ja ? '試合中にスマートフォンを取り出さず、手元のウォッチでパデルの得点を記録できるアプリを開発しました。'
-      : 'We developed a scoring app that lets padel players keep track of the match from their wrist without reaching for a phone between points.',
+    copy: ja ? 'パデルの試合中に、手元でスコアをつけられるアプリを開発しました。ラリーが終わったら、Apple Watchで得点したチームをタップ。今のスコアと次にサーブする側がひと目でわかります。2025年にSIROCがアプリを買収した時点で、利用者は世界で4万人に達していました。'
+      : 'We built Padel Watch so players could keep score between rallies. On your Apple Watch, tap the team that won the point. You’ll see the score and who serves next. By the time SIROC acquired the app in 2025, it had 40,000 users worldwide.',
+    url: 'https://padel.watch/en/#try',
+    link: ja ? 'Padel Watchのデモを試す' : 'Try the Padel Watch demo',
   },
 ]
 ---
@@ -100,7 +108,10 @@ const projects = [
           <span>{project.type}</span>
           <i aria-hidden="true"></i>
         </summary>
-        <p>{project.copy}</p>
+        <p>
+          {project.copy}
+          <a href={project.url}>{project.link} <span aria-hidden="true">↗</span></a>
+        </p>
       </details>)}
     </div>
   </section>

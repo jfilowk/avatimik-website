@@ -87,6 +87,7 @@ summary i::before,summary i::after { content: ''; grid-area: 1/1; width: 40%; he
 summary i::after { transform: rotate(90deg) }
 [open] i { transform: rotate(45deg); background: var(--lilac); border-color: transparent }
 .project p { font-size: 18px; max-width: 60ch; margin: 0 5vw 38px calc(128px + 4vw) }
+.project a { display: block; width: fit-content; margin-top: 14px; color: var(--ink); font-weight: 650; text-decoration: underline; text-underline-offset: .2em }
 #about { background: #e6dffc; color: var(--ink) }
 .about, #team { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start }
 .about h2, #contact h2 { margin-bottom: .4em }
@@ -111,6 +112,7 @@ footer a:last-child { font-size: 24px }
 p:lang(ja) { line-height: 1.9; line-break: strict; overflow-wrap: anywhere }
 @media (hover:hover) {
   a:hover { color: var(--sun) }
+  .project a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--purple) }
   .button:hover,.email button:hover { background: var(--lilac); color: var(--ink) }
   summary:hover i { background: var(--lilac); border-color: transparent }
 }
