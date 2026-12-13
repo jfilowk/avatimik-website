@@ -44,6 +44,8 @@ nav { gap: clamp(25px, 3.25vw, 55px); margin-left: 5vw; font-size: 16px; font-we
 .small span { font-size: 21px }
 .hero {
   margin-top: calc(-1 * var(--header));
+  min-height: 100dvh;
+  align-content: center;
   position: relative; isolation: isolate; overflow: clip;
   padding: calc(var(--header) + clamp(68px,6.4vw,120px)) 0 clamp(95px,8.3vw,175px);
 }
@@ -117,7 +119,7 @@ p:lang(ja) { line-height: 1.9; line-break: strict; overflow-wrap: anywhere }
   summary:hover i { background: var(--lilac); border-color: transparent }
 }
 @media(min-width:1750px) {
-  .hero { min-height: 950px }
+  .hero { min-height: max(950px, 100dvh) }
 }
 @media(max-width:1050px) {
   :root { --gutter: 5vw }
