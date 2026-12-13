@@ -1,15 +1,15 @@
 ---
 import Layout from '../Layout.astro'
 import Landscape from '../Landscape.astro'
-import '@fontsource/instrument-serif/latin-400-italic.css'
+import '@fontsource/anton/latin-400.css'
 
 export function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: 'ja' } }]
 }
 const ja = Astro.params.lang === 'ja'
 const description = ja
-  ? 'Avatimikは、AIエージェントの開発、業務の自動化、データ基盤の構築、ソフトウェア開発を手がける日本の技術会社です。'
-  : 'Avatimik is a software engineering company in Japan. We build AI agents, automate workflows and connect the data behind them.'
+  ? 'Avatimik GKは、AIエージェントの開発、業務の自動化、データ基盤の構築、ソフトウェア開発を手がける日本の技術会社です。'
+  : 'Avatimik GK is a software engineering company in Japan. We build AI agents, automate workflows and connect the data behind them.'
 const services = ja ? [
   ['AIエージェント開発', '社内資料の検索や問い合わせの一次対応に、業務システムと連携するAIエージェントや大規模言語モデルを導入します。'],
   ['業務の自動化', 'データの転記や定期レポートの作成を自動化し、確認や判断が必要な作業を担当者に引き継ぎます。'],
@@ -114,7 +114,7 @@ const projects = [
   <section id="about">
     <div class="wrap block about">
       <div>
-        <h2>{ja ? '会社紹介' : 'About Avatimik'}<b>.</b></h2>
+        <h2>{ja ? '会社紹介' : 'About Avatimik GK'}<b>.</b></h2>
         <p id="timeline">{ja ? 'Avatimik GKは、日本を拠点に国内外の企業と仕事をするソフトウェア開発会社です。2019年にフリーランスとして活動を始め、2024年3月に法人を設立しました。'
           : 'Avatimik GK is a software engineering company based in Japan. We started with freelance projects in 2019 and formed the company in March 2024. Today we work with teams in Japan and abroad.'}</p>
       </div>
