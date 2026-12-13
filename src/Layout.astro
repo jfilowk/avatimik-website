@@ -63,5 +63,9 @@ const nav = [
       <a href={ja ? '/ja/legal' : '/legal'}>{ja ? 'プライバシーポリシー' : 'Privacy policy'}</a>
       <a href="#top" aria-label={ja ? 'ページ上部へ' : 'Back to top'}>↑</a>
     </footer>
+    {import.meta.env.PROD && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token":"86ba9ccb3be44572a762cf776d780de5"}'></script>
+    )}
   </body>
 </html>

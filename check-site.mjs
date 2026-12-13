@@ -9,6 +9,7 @@ for (const [page, lang, alternate] of [
   assert.ok(html.includes(`<html lang="${lang}">`), page)
   assert.ok(html.includes(`href="${alternate}" lang="${lang === 'en' ? 'ja' : 'en'}"`), page)
   assert.ok(html.includes('mailto:info@avatimik.com'), page)
+  assert.equal(html.match(/data-cf-beacon=/g)?.length, 1, page)
 }
 
 for (const [page, last] of [['index', 'Data engineering'], ['ja', 'データ基盤の構築']]) {
